@@ -496,21 +496,25 @@ img {
   border-radius: 5px;
 }
 
+[align],
 .align-left,
 .align-right {
   max-inline-size: 60%;
 }
 
+[align="left"],
 .align-left {
   float: inline-start;
   margin-inline-end: 2ch;
 }
 
+[align="right"],
 .align-right {
   float: inline-end;
   margin-inline-start: 2ch;
 }
 
+[align] + p,
 .align-left + p,
 .align-right + p {
   margin-block-start: 0;

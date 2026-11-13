@@ -1,0 +1,3 @@
+{{- $content := .Content -}}
+{{- $content = $content | replaceRE `(<img(?:\s[^>]*)?\bclass\s*=\s*(?:"[^"]*microblog_book[^"]*"|'[^']*microblog_book[^']*')[^>]*)\s+style\s*=\s*(?:"[^"]*"|'[^']*')(\s*/?>)` `${1}${2}` -}}
+{{- $content | safeHTML -}}

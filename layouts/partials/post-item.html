@@ -11,12 +11,12 @@
       <h2><a class="u-url" href="{{ if in .Params.categories "letterboxd" }}https://letterboxd.com/bronzehedwick/film/{{ $film_slug }}{{ else }}{{ .Permalink }}{{ end }}">{{ .Title }}</a></h2>
     </header>
     {{ if in .Params.categories "letterboxd" }}
-      {{ .Content }}
+      {{ partial "content.html" . }}
     {{ else }}
-      <p>{{ .Content|truncate 200 }} <a href="{{ .Permalink }}" class="u-url" title="Permalink to post">Read more</a></p>
+      <p>{{ partial "content.html" . | truncate 200 }} <a href="{{ .Permalink }}" class="u-url" title="Permalink to post">Read more</a></p>
     {{ end }}
   {{ else }}
-    {{ .Content }}
+    {{ partial "content.html" . }}
   {{ end }}
   <a href="{{ .Permalink }}" class="u-url" title="Permalink to post">
     <footer class="dates">

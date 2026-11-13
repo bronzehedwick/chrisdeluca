@@ -18,7 +18,7 @@
       {{- else -}}
       <guid>{{ .Permalink }}</guid>
       {{- end }}
-      <description>{{ .Content | html }}</description>
+      <description>{{ partial "content.html" . | html }}</description>
     </item>
     {{ end }}
   </channel>

@@ -19,8 +19,9 @@
       {{- else -}}
       <guid>{{ .Permalink }}</guid>
       {{- end }}
-      <description>{{ .Content | html }}</description>
-      <source:markdown>{{ .RawContent | html }}</source:markdown>
+      <description>{{ partial "content.html" . | html }}</description>
+      {{- $raw := .RawContent | replaceRE `(<img(?:\s[^>]*)?\bclass\s*=\s*(?:"[^"]*microblog_book[^"]*"|'[^']*microblog_book[^']*')[^>]*)\s+style\s*=\s*(?:"[^"]*"|'[^']*')(\s*/?>)` `${1}${2}` -}}
+      <source:markdown>{{ $raw | html }}</source:markdown>
     </item>
     {{ end }}
   </channel>
