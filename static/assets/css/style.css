@@ -1053,12 +1053,12 @@ div quoteback-component {
 }
 
 .sr-only:not(:focus):not(:active) {
-  clip: rect(0 0 0 0); 
+  clip: rect(0 0 0 0);
   clip-path: inset(50%);
   height: 1px;
   overflow: hidden;
   position: absolute;
-  white-space: nowrap; 
+  white-space: nowrap;
   width: 1px;
 }
 
@@ -1071,9 +1071,9 @@ div quoteback-component {
     "prev info next"
     "links links links";
   grid-template-columns: 1fr 88px 1fr;
- justify-content: center;
- max-width: 30em;
- margin-inline: auto;
+  justify-content: center;
+  max-inline-size: 30em;
+  margin-inline: auto;
 }
 
 #quxnet-webring span {
@@ -1090,8 +1090,8 @@ div quoteback-component {
 }
 
 #quxnet-webring .webring-info img {
-  width: 88px;
-  height: 31px;
+  inline-size: 88px;
+  block-size: 31px;
   image-rendering: pixelated;
 }
 
