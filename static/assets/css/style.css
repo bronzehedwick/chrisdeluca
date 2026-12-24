@@ -1077,6 +1077,7 @@ div quoteback-component {
 }
 
 #quxnet-webring span {
+  margin-block-start: 0;
   text-align: center;
 }
 
