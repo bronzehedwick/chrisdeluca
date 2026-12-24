@@ -1061,3 +1061,46 @@ div quoteback-component {
   white-space: nowrap; 
   width: 1px;
 }
+
+/* Quxnet ring */
+
+#quxnet-webring {
+  display: grid;
+  gap: 0.1em 0.5em;
+  grid-template-areas:
+    "prev info next"
+    "links links links";
+  grid-template-columns: 1fr 88px 1fr;
+ justify-content: center;
+ max-width: 30em;
+ margin-inline: auto;
+}
+
+#quxnet-webring span {
+  text-align: center;
+}
+
+#quxnet-webring .webring-prev {
+  grid-area: prev;
+  text-align: right;
+}
+
+#quxnet-webring .webring-info {
+  grid-area: info;
+}
+
+#quxnet-webring .webring-info img {
+  width: 88px;
+  height: 31px;
+  image-rendering: pixelated;
+}
+
+#quxnet-webring .webring-next {
+  grid-area: next;
+  text-align: left;
+}
+
+#quxnet-webring .webring-links {
+  grid-area: links;
+  font-size: small;
+}
