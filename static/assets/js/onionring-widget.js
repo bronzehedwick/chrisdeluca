@@ -66,7 +66,7 @@ else {
   randomText = ""
   //if you've chosen to include a random button, this builds the link that does that
   if (useRandom) {
-    randomText = `<a href='javascript:void(0)' onclick='qnRandomSite()'>random</a>`;
+    randomText = `<a href='#' data-webring-action="random">random</a>`;
   }
 
   //this is the code that displays the widget - EDIT THIS if you want to change the structure
@@ -76,7 +76,13 @@ else {
     <span class='webring-next'><a href='${qnSites[nextIndex]}' target="_top" >&rarr;</a><br></span>
     <span class='webring-links'>
         ${randomText}
-    </span>   
+    </span>
   `);
+
+  // Attach click handler programmatically to avoid inline event handlers (CSP-safe)
+  tag.querySelector('[data-webring-action="random"]')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    qnRandomSite();
+  });
 
 }
